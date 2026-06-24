@@ -1,0 +1,41 @@
+*.pyc
+__pycache__/
+*.pyo
+*.egg-info/
+dist/
+build/
+.Python
+env/
+venv/
+*.egg
+.DS_Store
+.env
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Project specific
+sessions.db
+sessions.db-*
+*.log
+reports/
+*.pt
+!model/best.pt
+
+# Virtual environments
+venv310/
+ENV/
+.venv
+
+# IDE
+.vscode
+.idea
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
+
+# OS
+Thumbs.db
+.DS_Store

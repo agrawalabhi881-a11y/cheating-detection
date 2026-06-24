@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Proctoring System - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">🎓 AI Proctoring System</h1>
+                <p class="subtitle">Real-time Exam Monitoring & Proctoring</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel - Controls -->
+            <div class="panel left-panel">
+                <h2>Session Control</h2>
+                
+                <div class="status-indicator">
+                    <div class="status-light" id="statusLight"></div>
+                    <span id="statusText">Idle</span>
+                </div>
+
+                <div class="control-buttons">
+                    <button id="startBtn" class="btn btn-start" onclick="startSession()">
+                        ▶ Start Session
+                    </button>
+                    <button id="pauseBtn" class="btn btn-pause" onclick="pauseSession()" disabled>
+                        ⏸ Pause
+                    </button>
+                    <button id="stopBtn" class="btn btn-stop" onclick="stopSession()" disabled>
+                        ⏹ Stop & Report
+                    </button>
+                </div>
+
+                <div class="info-box">
+                    <h3>Session Info</h3>
+                    <div class="info-item">
+                        <span class="label">Duration:</span>
+                        <span id="duration" class="value">00:00</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Frames:</span>
+                        <span id="frames" class="value">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Session ID:</span>
+                        <span id="sessionId" class="value">-</span>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab('live')">📊 Live Monitor</button>
+                    <button class="tab-btn" onclick="switchTab('history')">📝 History</button>
+                    <button class="tab-btn" onclick="switchTab('analytics')">📈 Analytics</button>
+                    <button class="tab-btn" onclick="switchTab('export')">💾 Export</button>
+                    <button class="tab-btn" onclick="switchTab('config')">⚙️ Config</button>
+                </div>
+            </div>
+
+            <!-- Center Panel - Real-time Monitoring -->
+            <div class="panel center-panel">
+                <div id="liveTab" class="tab-content active">
+                    <h2>Real-time Monitoring</h2>
+                    
+                    <div class="verdict-box" id="verdictBox">
+                        <div class="verdict-large" id="verdictText">NORMAL</div>
+                        <div class="verdict-score" id="scoreText">Score: 0</div>
+                    </div>
+
+                    <div class="monitoring-grid">
+                        <div class="monitor-item">
+                            <h4>👁️ Eye Gaze</h4>
+                            <div class="value" id="gazeValue">CENTER</div>
+                        </div>
+                        <div class="monitor-item">
+                            <h4>🧠 Head Pose</h4>
+                            <div class="value" id="headValue">FORWARD</div>
+                        </div>
+                        <div class="monitor-item">
+                            <h4>📱 Mobile Phone</h4>
+                            <div class="value" id="mobileValue">Not Detected</div>
+                        </div>
+                        <div class="monitor-item">
+                            <h4>👤 Face Detection</h4>
+                            <div class="value" id="faceValue">1</div>
+                        </div>
+                    </div>
+
+                    <div class="alerts-box">
+                        <h3>Alerts</h3>
+                        <div id="alertsList" class="alerts-list">
+                            <p class="no-alerts">No alerts</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="historyTab" class="tab-content">
+                    <h2>Session History</h2>
+                    <div id="sessionsList" class="sessions-list">
+                        <p class="loading">Loading sessions...</p>
+                    </div>
+                </div>
+
+                <div id="configTab" class="tab-content">
+                    <h2>System Configuration</h2>
+                    <div id="configContent" class="config-content">
+                        <p class="loading">Loading configuration...</p>
+                    </div>
+                </div>
+
+                <div id="analyticsTab" class="tab-content">
+                    <h2>Advanced Analytics</h2>
+                    <div id="analyticsContent">
+                        <div class="analytics-grid">
+                            <div class="analytics-card">
+                                <h4>📊 Total Sessions</h4>
+                                <div class="big-number" id="totalSessions">0</div>
+                            </div>
+                            <div class="analytics-card">
+                                <h4>✅ Normal Sessions</h4>
+                                <div class="big-number" id="normalSessions">0</div>
+                            </div>
+                            <div class="analytics-card">
+                                <h4>⚠️ Warning Sessions</h4>
+                                <div class="big-number" id="warningSessions">0</div>
+                            </div>
+                            <div class="analytics-card">
+                                <h4>🚨 Suspicious Sessions</h4>
+                                <div class="big-number" id="suspiciousSessions">0</div>
+                            </div>
+                            <div class="analytics-card">
+                                <h4>📈 Average Score</h4>
+                                <div class="big-number" id="avgScore">0</div>
+                            </div>
+                            <div class="analytics-card">
+                                <h4>⏱️ Total Time (hrs)</h4>
+                                <div class="big-number" id="totalTime">0</div>
+                            </div>
+                        </div>
+                        
+                        <div class="export-section">
+                            <h3>Export Data</h3>
+                            <div class="export-buttons">
+                                <button class="btn btn-export" onclick="exportCSV()">📥 Export to CSV</button>
+                                <button class="btn btn-export" onclick="exportJSON()">📥 Export to JSON</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-section">
+                            <h3>Filter Sessions</h3>
+                            <div class="filter-form">
+                                <select id="verdictFilter" onchange="applyFilters()">
+                                    <option value="">All Verdicts</option>
+                                    <option value="NORMAL">Normal</option>
+                                    <option value="WARNING">Warning</option>
+                                    <option value="SUSPICIOUS">Suspicious</option>
+                                </select>
+                                <input type="number" id="minScoreFilter" placeholder="Min Score" onchange="applyFilters()">
+                                <input type="number" id="maxScoreFilter" placeholder="Max Score" onchange="applyFilters()">
+                                <button class="btn btn-primary" onclick="applyFilters()">🔍 Filter</button>
+                                <button class="btn btn-secondary" onclick="clearFilters()">🔄 Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="exportTab" class="tab-content">
+                    <h2>Export & Reports</h2>
+                    <div id="exportContent" class="export-content">
+                        <div class="export-card">
+                            <h3>📊 Session Data Export</h3>
+                            <p>Download all session data in your preferred format.</p>
+                            <button class="btn btn-export" onclick="exportCSV()">📥 Export as CSV</button>
+                            <button class="btn btn-export" onclick="exportJSON()">📥 Export as JSON</button>
+                        </div>
+
+                        <div class="export-card">
+                            <h3>📋 Session Report</h3>
+                            <p>Generate detailed report for a specific session.</p>
+                            <select id="sessionSelect" class="form-select">
+                                <option value="">Select a session...</option>
+                            </select>
+                            <button class="btn btn-export" onclick="exportSessionReport()" id="exportReportBtn" disabled>📄 Generate Report</button>
+                        </div>
+
+                        <div class="export-card">
+                            <h3>📈 Statistics</h3>
+                            <p>View comprehensive system statistics and trends.</p>
+                            <button class="btn btn-primary" onclick="showStatistics()">📊 View Statistics</button>
+                        </div>
+                    </div>
+                    <div id="statisticsPanel" class="statistics-panel" style="display:none;"></div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Analytics -->
+            <div class="panel right-panel">
+                <h2>Analytics</h2>
+                
+                <div class="chart-container">
+                    <canvas id="scoreChart"></canvas>
+                </div>
+
+                <div class="stats-box">
+                    <h3>Statistics</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Suspicion Events:</span>
+                        <span class="stat-value" id="suspicionCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Warnings:</span>
+                        <span class="stat-value" id="warningCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Mobile Detections:</span>
+                        <span class="stat-value" id="mobileCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Face Issues:</span>
+                        <span class="stat-value" id="faceIssueCount">0</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
