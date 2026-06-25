@@ -2,58 +2,21 @@
 
 ## Detailed Project Report
 
-> Submitted in partial fulfilment of the requirements for the award of the degree/course **[Degree or Course Name]**
+![IIIT Raichur Logo](assets/iiit_raichur_full_logo.png)
+
+> Submitted for the course **Independent Project** under Course ID **ID151**
 
 | Project information | Details |
 |---|---|
-| Submitted by | **[Student Name]** |
-| Roll/Registration number | **[Roll Number]** |
-| Department | **[Department Name]** |
-| Institution | **[College/University Name]** |
-| Project guide | **[Guide Name and Designation]** |
+| Course name | **Independent Project** |
+| Course ID | **ID151** |
+| Submitted by | **Abhishek Agrawal** |
+| Roll/Registration number | **AD25B1002** |
+| Programme/Department | **AI and Data Science** |
+| Institution | **Indian Institute of Information Technology Raichur** |
+| Project guide | **Prof. Harish Kumar Sardana** |
 | Academic year | **2025–2026** |
-| Submission date | **[Date]** |
-
----
-
-## Certificate
-
-This is to certify that the project entitled **“AI-Based Intelligent Online Proctoring System”** is a bona fide work carried out by **[Student Name]**, bearing registration number **[Roll Number]**, under my supervision and guidance during the academic year **2025–2026**. The work submitted is original and has not been submitted elsewhere for the award of any other degree or qualification.
-
-| Project Guide | Head of Department | External Examiner |
-|---|---|---|
-| Signature: __________ | Signature: __________ | Signature: __________ |
-| Name: **[Guide Name]** | Name: **[HOD Name]** | Name: __________ |
-
----
-
-## Declaration
-
-I hereby declare that this project report, entitled **“AI-Based Intelligent Online Proctoring System,”** is my original work completed under the guidance of **[Guide Name]**. All sources of information used in this report have been acknowledged in the references. The system is intended to assist a human examiner; it does not make a final allegation of misconduct without review.
-
-**Student signature:** ____________________  
-**Name:** [Student Name]  
-**Date:** [Date]
-
----
-
-## Acknowledgement
-
-I express my sincere gratitude to **[Guide Name]** for continuous guidance, technical suggestions, and encouragement throughout this project. I thank the Head of the Department, faculty members, laboratory staff, classmates, and my family for providing the facilities and support required to complete this work. I also acknowledge the open-source communities behind Python, OpenCV, MediaPipe, Flask, SQLite, PyTorch, and Ultralytics YOLO, whose tools made the implementation possible.
-
----
-
-## Abstract
-
-Online examinations offer flexibility and reach, but they also make continuous human invigilation difficult. This project presents an **AI-based intelligent online proctoring system** that analyses a live webcam stream and records visual indicators that may require an examiner’s attention. The system combines eye-gaze estimation, head-pose estimation, mobile-phone detection, face-presence monitoring, multiple-face detection, temporal filtering, and weighted suspicion scoring.
-
-MediaPipe Face Mesh supplies facial landmarks for gaze and pose analysis. Head orientation is estimated by mapping selected two-dimensional facial landmarks to a simplified three-dimensional face model and solving a Perspective-n-Point problem with OpenCV. A custom YOLO model detects mobile phones, while face counts are smoothed over recent frames to reduce false alarms caused by momentary landmark loss. Events must remain active for a configured period before they affect the score. The accumulated score maps to three interpretable verdicts: **NORMAL**, **WARNING**, and **SUSPICIOUS**.
-
-The project provides two interfaces. The desktop application performs calibrated real-time monitoring, displays annotated frames and statistics, and produces a text report when the session ends. The Flask web application provides session control, status monitoring, SQLite-based history, analytics, filtering, comparison, and CSV/JSON/report export facilities. The design is modular, configurable, and suitable as a prototype for academic demonstration and further research.
-
-The system does not claim to prove cheating. Its output is a decision-support signal that should be reviewed by an authorised human, with suitable privacy, consent, and data-retention safeguards.
-
-**Keywords:** online proctoring, computer vision, MediaPipe, YOLO, head pose, gaze estimation, face detection, Flask, SQLite, suspicious-behaviour analysis.
+| Repository | **[GitHub Repository](https://github.com/agrawalabhi881-a11y/cheating-detection.git)** |
 
 ---
 
@@ -73,8 +36,7 @@ The system does not claim to prove cheating. Its output is a decision-support si
 12. Limitations and Future Enhancements  
 13. Conclusion  
 14. User Manual  
-15. Viva-Voce Preparation  
-16. References
+15. References
 
 ---
 
@@ -243,30 +205,29 @@ The desktop interface uses a familiar camera window, and the web interface provi
 
 ## 5.1 High-Level Architecture
 
-```mermaid
-flowchart LR
-    A[Webcam] --> B[OpenCV Frame Capture]
-    B --> C[Eye Gaze Module]
-    B --> D[Head Pose Module]
-    B --> E[YOLO Mobile Detector]
-    B --> F[Face Counter]
-    C --> G[Temporal Event Tracking]
-    D --> G
-    E --> G
-    F --> H[Face Buffer and Grace Period]
-    H --> G
-    G --> I[Weighted Suspicion Score]
-    I --> J{Verdict Rules}
-    J --> K[NORMAL]
-    J --> L[WARNING]
-    J --> M[SUSPICIOUS]
-    I --> N[Desktop UI and Text Report]
-    I --> O[Flask API]
-    O --> P[SQLite History]
-    O --> Q[Web Dashboard and Exports]
-```
+The high-level architecture connects the candidate's webcam input with the application layer, computer-vision detection layer, decision engine, database, dashboard, and final human review. The design separates input capture, AI analysis, scoring, reporting, and storage so that each part can be tested and improved independently.
 
-## 5.2 Processing Flow
+![Complete System Architecture](assets/system_architecture_overview.svg)
+
+## 5.2 Layered System Architecture
+
+The system follows a layered architecture so that camera acquisition, AI-based analysis, decision logic, user interaction, and data storage remain separated. This improves maintainability because each detector or interface can be improved without redesigning the complete application.
+
+![System Architecture Diagram](assets/system_architecture.svg)
+
+| Layer | Main responsibility | Important files/components |
+|---|---|---|
+| Presentation layer | Shows live monitoring status and allows session control | `main.py`, `dashboard.html`, `app.js`, `style.css` |
+| Application control layer | Coordinates camera lifecycle, calibration, state updates, and session commands | `main.py`, `app.py` |
+| Frame acquisition layer | Captures frames from webcam and prepares them for analysis | OpenCV capture pipeline |
+| AI analysis layer | Detects gaze direction, head movement, mobile phone, no-face, and multiple-face conditions | `eye_movement.py`, `head_pose.py`, `mobile_detection.py` |
+| Decision and scoring layer | Applies smoothing, sustained-event timers, score weights, and verdict rules | `utils.py`, session state logic |
+| Output and reporting layer | Displays verdict, creates reports, and exports review data | `report_generator.py`, Flask export routes |
+| Persistence layer | Stores session summaries and event information for later review | SQLite database, `sessions.db` |
+
+This architecture keeps the final verdict explainable. The system does not directly jump from raw webcam input to a cheating decision. Instead, every frame passes through detection, filtering, scoring, and reporting stages, allowing the examiner to understand why a session was classified as normal, warning, or suspicious.
+
+## 5.3 Processing Flow
 
 ```mermaid
 flowchart TD
@@ -287,7 +248,7 @@ flowchart TD
     G --> E([End])
 ```
 
-## 5.3 Module Decomposition
+## 5.4 Module Decomposition
 
 | Module | File | Responsibility |
 |---|---|---|
@@ -302,11 +263,11 @@ flowchart TD
 | Front-end logic | `static/js/app.js` | API calls, updates, filters, analytics, exports |
 | Styling | `static/css/style.css` | Responsive dashboard appearance |
 
-## 5.4 State Model
+## 5.5 State Model
 
 The central state dictionary begins with zero event counters, zero suspicion score, a `NORMAL` verdict, and a start timestamp. During monitoring, direction, face count, phone status, duration, and frame count are added or updated. Keeping one state structure simplifies display and reporting.
 
-## 5.5 Use Cases
+## 5.6 Use Cases
 
 | Actor | Use case | Outcome |
 |---|---|---|
@@ -614,21 +575,45 @@ The design’s strongest aspect is temporal reasoning. A single unusual frame is
 
 During a successful desktop demonstration, the examiner should see a calibration countdown followed by real-time gaze, pose, phone, and face status. Sustained events increment counters and score. The colour-coded verdict changes at scores 5 and 15. Exiting writes a summary containing duration, violation counts, final score, verdict, and recommendations.
 
-## 10.4 Screenshots to Add Before Submission
+## 10.4 Project Screenshots
 
-For higher presentation marks, replace the placeholders below with screenshots from the final machine:
+The following screenshots provide visual evidence of the implemented project, repository availability, desktop monitoring workflow, web dashboard, and generated outputs.
 
-1. **Figure 1:** Desktop calibration screen — `[Insert screenshot]`
-2. **Figure 2:** Normal monitoring state — `[Insert screenshot]`
-3. **Figure 3:** Mobile-phone bounding box — `[Insert screenshot]`
-4. **Figure 4:** Warning or suspicious verdict — `[Insert screenshot]`
-5. **Figure 5:** Web dashboard live tab — `[Insert screenshot]`
-6. **Figure 6:** Analytics and session history — `[Insert screenshot]`
-7. **Figure 7:** Generated session report — `[Insert screenshot]`
+![GitHub repository showing submitted project source code](assets/01_github_repository.png)
 
-Each figure should have a number, caption, and one sentence explaining what it proves.
+*Figure 10.1: GitHub repository containing the project source code and supporting files.*
 
----
+![Desktop calibration screen](assets/02_calibration_screen.png)
+
+*Figure 10.2: Desktop application calibration screen used to capture the candidate's neutral head position before monitoring.*
+
+![Normal monitoring state](assets/03_normal_monitoring.png)
+
+*Figure 10.3: Normal monitoring state where the candidate is visible and the system is actively processing the camera feed.*
+
+![Eye and head movement detection](assets/04_eye_head_detection.png)
+
+*Figure 10.4: Eye/head movement detection output showing behavioural analysis during the monitoring session.*
+
+![Mobile phone detection](assets/05_mobile_detection.png)
+
+*Figure 10.5: Mobile phone detection scenario demonstrating object-detection capability during proctoring.*
+
+![No face warning](assets/06_no_face_warning.png)
+
+*Figure 10.6: No-face warning scenario showing how the system responds when the candidate is not visible.*
+
+![Generated session report](assets/08_generated_report.png)
+
+*Figure 10.7: Generated session report summarising monitoring events, score, and final review status.*
+
+![Web dashboard live monitor](assets/09_web_dashboard_live.png)
+
+*Figure 10.8: Web dashboard live-monitoring interface for session control and status viewing.*
+
+![Web dashboard history and analytics](assets/10_history_analytics.png)
+
+*Figure 10.9: Web dashboard history/analytics page showing stored session information for later review.*
 
 # 11. Security, Privacy, and Ethics
 
@@ -747,47 +732,7 @@ Open `http://localhost:5000` in a browser. Use the dashboard to start, pause, an
 
 ---
 
-# 15. Viva-Voce Preparation
-
-## 15.1 One-Minute Project Explanation
-
-“This project is an AI-assisted online proctoring prototype. It takes webcam frames and runs four forms of analysis: eye gaze, head pose, mobile-phone detection, and face counting. MediaPipe gives facial landmarks, OpenCV solves head orientation, and a YOLO model detects phones. To avoid scoring every frame, I use smoothing, a grace period, and three-second event timers. Each sustained event has a severity weight, and the total becomes Normal, Warning, or Suspicious. The desktop version performs the complete real-time scoring and generates a report. The Flask and SQLite layer provides session controls, history, analytics, filtering, and exports. The output supports human review; it does not independently prove cheating.”
-
-## 15.2 Likely Questions and Strong Answers
-
-**Q1. Why combine multiple detectors?**  
-One signal is ambiguous. A glance can be harmless, while repeated gaze deviation combined with phone or multiple-face detection provides stronger context. Fusion also produces a more explainable risk profile.
-
-**Q2. Why use MediaPipe?**  
-It supplies efficient, dense facial landmarks suitable for real-time eye-region and head-pose calculations without training a landmark model from scratch.
-
-**Q3. What is solvePnP?**  
-It estimates camera-relative pose by finding rotation and translation that best align known 3D model points with observed 2D image points.
-
-**Q4. How are false alarms reduced?**  
-The system uses a ten-frame face buffer, six-frame majority, two-second face-loss grace period, ten-sample angle smoothing, calibrated head baseline, and three-second sustained-event timers.
-
-**Q5. Why is multiple-face detection weighted more heavily?**  
-It represents a higher-risk condition in the prototype policy, so it adds 10 points compared with minor directional events. These weights must still be validated and approved institutionally.
-
-**Q6. Why SQLite?**  
-It is lightweight, serverless, easy to distribute, and sufficient for a single-machine academic prototype.
-
-**Q7. Does the system prove cheating?**  
-No. It detects observable conditions and prioritises sessions for human review. Intent cannot be inferred reliably from these signals alone.
-
-**Q8. What would you improve first?**  
-I would create one shared scoring engine for desktop and web modes, add robust model-failure handling, and conduct labelled multi-user accuracy and fairness testing.
-
-**Q9. Why not report an accuracy percentage?**  
-An accuracy claim without a labelled, representative test dataset is not scientifically defensible. The report instead provides a proper precision/recall/F1 evaluation plan.
-
-**Q10. What makes the project technically interesting?**  
-It integrates neural inference, geometric pose estimation, temporal state machines, weighted decision logic, REST APIs, persistence, analytics, and ethical human oversight in one system.
-
----
-
-# 16. References
+# 15. References
 
 1. OpenCV Documentation, *Open Source Computer Vision Library*, https://docs.opencv.org/
 2. Google AI Edge, *MediaPipe Face Landmarker*, https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker
@@ -796,7 +741,8 @@ It integrates neural inference, geometric pose estimation, temporal state machin
 5. SQLite Documentation, *SQLite Database Engine*, https://www.sqlite.org/docs.html
 6. PyTorch Documentation, *PyTorch*, https://pytorch.org/docs/stable/index.html
 7. NumPy Documentation, *NumPy User Guide*, https://numpy.org/doc/stable/
-8. Project source files: `main.py`, `app.py`, `eye_movement.py`, `head_pose.py`, `mobile_detection.py`, `utils.py`, and `report_generator.py`.
+8. Project GitHub repository: https://github.com/agrawalabhi881-a11y/cheating-detection.git
+9. Project source files: `main.py`, `app.py`, `eye_movement.py`, `head_pose.py`, `mobile_detection.py`, `utils.py`, and `report_generator.py`.
 
 ---
 
@@ -815,16 +761,4 @@ It integrates neural inference, geometric pose estimation, temporal state machin
 | Roll threshold | 5° |
 | Warning score | 5 |
 | Suspicious score | 15 |
-
-## Appendix B: Submission Checklist
-
-- [ ] Replace all bracketed student, institution, guide, and date fields.
-- [ ] Add institution logo and required cover-page format.
-- [ ] Capture and insert the seven suggested screenshots.
-- [ ] Run all camera scenario tests and record actual observations.
-- [ ] Add page numbers after exporting to PDF or DOCX.
-- [ ] Check the department’s required font, margins, and citation style.
-- [ ] Include source code/repository link if permitted.
-- [ ] Demonstrate both a normal case and one sustained suspicious event.
-- [ ] Be ready to explain limitations and human-review safeguards.
-
+`

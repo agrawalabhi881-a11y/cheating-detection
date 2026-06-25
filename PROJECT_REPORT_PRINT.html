@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Based Intelligent Online Proctoring System — Project Report</title>
+  <style>
+@page {
+  size: A4;
+  margin: 16mm 15mm 18mm;
+  @bottom-center {
+    content: "AI-Based Intelligent Online Proctoring System  •  Page " counter(page);
+    color: #64748b;
+    font: 8.5pt "Segoe UI", Arial, sans-serif;
+  }
+}
+* { box-sizing: border-box; }
+html { background: #eef2f7; }
+body {
+  width: 180mm;
+  margin: 0 auto;
+  padding: 0;
+  background: #fff;
+  color: #1e293b;
+  font: 10.4pt/1.58 Georgia, "Times New Roman", serif;
+  letter-spacing: .005em;
+}
+h1, h2, h3, h4 {
+  color: #0f3557;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.22;
+  break-after: avoid-page;
+}
+h1 {
+  margin: 0 0 6mm;
+  padding-bottom: 2.5mm;
+  border-bottom: 2px solid #16a3a3;
+  font-size: 22pt;
+}
+h1.title {
+  margin: 13mm 0 5mm;
+  padding: 7mm 5mm 5mm;
+  border: 0;
+  border-top: 5px solid #16a3a3;
+  border-bottom: 1px solid #b8c8d8;
+  color: #092f4f;
+  font-size: 27pt;
+  text-align: center;
+  letter-spacing: .01em;
+}
+h1.chapter { break-before: page; }
+h2 {
+  margin: 7mm 0 3mm;
+  color: #13547a;
+  font-size: 16pt;
+}
+h2.subtitle {
+  margin: 0 0 7mm;
+  color: #36738f;
+  font-size: 16pt;
+  font-weight: 500;
+  text-align: center;
+}
+h2.section-start { break-before: page; }
+h3 { margin: 5mm 0 2mm; font-size: 12.5pt; }
+h4 { margin: 4mm 0 1.5mm; font-size: 11pt; }
+p { margin: 0 0 3.2mm; text-align: justify; orphans: 3; widows: 3; }
+strong { color: #173c5b; }
+a { color: #087f8c; text-decoration: none; overflow-wrap: anywhere; }
+img.cover-logo {
+  display: block;
+  width: 150mm;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto 8mm;
+}
+img.report-image {
+  display: block;
+  width: 100%;
+  max-width: 168mm;
+  height: auto;
+  margin: 4mm auto 6mm;
+  border: 1px solid #b8c9d4;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(15, 53, 87, .10);
+  break-inside: avoid-page;
+}
+blockquote {
+  margin: 5mm 8mm;
+  padding: 4mm 5mm;
+  border-left: 4px solid #16a3a3;
+  background: #eef9f8;
+  color: #36576d;
+  font-style: italic;
+}
+ul, ol { margin: 1.5mm 0 4mm 7mm; padding-left: 5mm; }
+li { margin: 1.1mm 0; padding-left: 1mm; }
+li::marker { color: #148b91; font-weight: 700; }
+table {
+  width: 100%;
+  margin: 3mm 0 6mm;
+  border-collapse: collapse;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 8.8pt;
+  break-inside: avoid-page;
+}
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th {
+  padding: 2.5mm 2.4mm;
+  border: 1px solid #8eacbd;
+  background: #124f70;
+  color: #fff;
+  text-align: left;
+  font-weight: 650;
+}
+td {
+  padding: 2.2mm 2.4mm;
+  border: 1px solid #b8c9d4;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: #f3f8fa; }
+body > table:first-of-type {
+  width: 88%;
+  margin: 7mm auto 0;
+  border: 1px solid #92adbd;
+  box-shadow: 0 6px 20px rgba(15, 53, 87, .10);
+  font-size: 9.1pt;
+}
+body > table:first-of-type th {
+  background: #0b3a5a;
+  text-align: center;
+}
+body > table:first-of-type td:first-child {
+  width: 38%;
+  color: #0f3557;
+  font-weight: 650;
+}
+body > blockquote:first-of-type {
+  width: 82%;
+  margin: 4mm auto 6mm;
+  border-left: 0;
+  border-top: 1px solid #b8c8d8;
+  border-bottom: 1px solid #b8c8d8;
+  background: #f4fbfb;
+  color: #1b526d;
+  font: 10.3pt "Segoe UI", Arial, sans-serif;
+  text-align: center;
+}
+code {
+  padding: .2mm 1mm;
+  border-radius: 3px;
+  background: #edf2f7;
+  color: #9b2c48;
+  font: 8.9pt Consolas, "Courier New", monospace;
+}
+pre {
+  margin: 3mm 0 5mm;
+  padding: 4mm;
+  border: 1px solid #afc2cf;
+  border-left: 4px solid #168d94;
+  border-radius: 4px;
+  background: #f5f8fa;
+  color: #17324a;
+  font: 8.3pt/1.45 Consolas, "Courier New", monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  break-inside: avoid-page;
+}
+pre code { padding: 0; background: transparent; color: inherit; }
+.diagram {
+  margin: 4mm 0 6mm;
+  padding: 0;
+  border: 1px solid #9db7c7;
+  border-radius: 5px;
+  background: #fbfdfe;
+  break-inside: avoid-page;
+}
+.diagram-label {
+  padding: 2.2mm 4mm;
+  background: #dff3f2;
+  color: #10566a;
+  font: 700 9pt "Segoe UI", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.diagram pre { margin: 0; border: 0; border-radius: 0; background: transparent; }
+hr { margin: 7mm 0; border: 0; border-top: 1px solid #b9c7d2; }
+hr.cover-break { visibility: hidden; break-after: page; }
+.check { color: #0e7d68; font-family: "Segoe UI Symbol", sans-serif; }
+.document-note {
+  margin-top: 8mm;
+  padding-top: 3mm;
+  border-top: 1px solid #d5dee5;
+  color: #64748b;
+  font: 8pt "Segoe UI", Arial, sans-serif;
+  text-align: center;
+}
+@media print {
+  html, body { background: #fff; }
+  body { width: auto; margin: 0; padding: 0; }
+  a { color: #075f69; }
+  h1.title { margin-top: 11mm; }
+  .document-note { display: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<h1 class="title">AI-Based Intelligent Online Proctoring System</h1>
+<h2 class="subtitle">Detailed Project Report</h2>
+<p><img class="cover-logo" src="assets/iiit_raichur_full_logo.png" alt="IIIT Raichur Logo"></p>
+<blockquote>Submitted for the course <strong>Independent Project</strong> under Course ID <strong>ID151</strong></blockquote>
+<table><thead><tr><th>Project information</th><th>Details</th></tr></thead><tbody>
+<tr><td>Course name</td><td><strong>Independent Project</strong></td></tr>
+<tr><td>Course ID</td><td><strong>ID151</strong></td></tr>
+<tr><td>Submitted by</td><td><strong>Abhishek Agrawal</strong></td></tr>
+<tr><td>Roll/Registration number</td><td><strong>AD25B1002</strong></td></tr>
+<tr><td>Programme/Department</td><td><strong>AI and Data Science</strong></td></tr>
+<tr><td>Institution</td><td><strong>Indian Institute of Information Technology Raichur</strong></td></tr>
+<tr><td>Project guide</td><td><strong>Prof. Harish Kumar Sardana</strong></td></tr>
+<tr><td>Academic year</td><td><strong>2025–2026</strong></td></tr>
+<tr><td>Repository</td><td><strong><a href="https://github.com/agrawalabhi881-a11y/cheating-detection.git">GitHub Repository</a></strong></td></tr>
+</tbody></table>
+<hr class="cover-break">
+<h2 class="section-start">Table of Contents</h2>
+<ol>
+<li>Introduction</li>
+<li>Problem Definition and Objectives</li>
+<li>Existing and Proposed Systems</li>
+<li>Feasibility and Requirements</li>
+<li>System Analysis and Design</li>
+<li>Methodology and Algorithms</li>
+<li>Implementation</li>
+<li>Database and API Design</li>
+<li>Testing and Validation</li>
+<li>Results and Discussion</li>
+<li>Security, Privacy, and Ethics</li>
+<li>Limitations and Future Enhancements</li>
+<li>Conclusion</li>
+<li>User Manual</li>
+<li>References</li>
+</ol>
+<hr>
+<h1 class="chapter">1. Introduction</h1>
+<h2>1.1 Background</h2>
+<p>Remote and hybrid learning have increased the need for reliable online assessment. In a physical examination hall, an invigilator can observe candidate movement, unauthorised devices, absence from the seat, and the presence of another person. A remote examination separates the invigilator from the candidate and makes this level of continuous attention difficult, especially when many candidates are examined simultaneously.</p>
+<p>Computer vision can assist by converting a webcam stream into structured observations. Instead of storing only raw video, the system can identify events such as sustained off-screen gaze, significant head rotation, mobile-phone presence, loss of the candidate’s face, or multiple visible faces. These observations can be combined into a risk score and presented to a human examiner.</p>
+<h2>1.2 Project Motivation</h2>
+<p>The project was motivated by four practical needs:</p>
+<ul>
+<li>scalable monitoring of online examinations;</li>
+<li>real-time identification of events worth reviewing;</li>
+<li>reduction of false alarms caused by single-frame detection errors; and</li>
+<li>generation of understandable session records instead of an unexplained binary decision.</li>
+</ul>
+<h2>1.3 Purpose</h2>
+<p>The purpose is to build a working prototype that demonstrates how multiple computer-vision signals can be fused into an interpretable proctoring workflow. The system is deliberately designed as an <strong>assistance tool</strong>, not an autonomous disciplinary authority.</p>
+<h2>1.4 Scope</h2>
+<p>The implemented scope includes:</p>
+<ul>
+<li>webcam-based monitoring of one candidate;</li>
+<li>five-direction eye-gaze classification;</li>
+<li>calibrated head-direction classification;</li>
+<li>mobile-phone detection using a YOLO model;</li>
+<li>zero-, single-, and multiple-face monitoring;</li>
+<li>sustained-event tracking and weighted scoring;</li>
+<li>on-screen status, counters, and final verdict;</li>
+<li>desktop report generation;</li>
+<li>web-based session control, history, analytics, and export; and</li>
+<li>local SQLite persistence.</li>
+</ul>
+<p>The scope does not currently include identity verification, audio analysis, screen sharing, browser lockdown, cloud deployment, or automatic disciplinary action.</p>
+<hr>
+<h1 class="chapter">2. Problem Definition and Objectives</h1>
+<h2>2.1 Problem Statement</h2>
+<p>To design and implement a real-time online examination monitoring system that uses a standard webcam to detect visual indicators of potentially suspicious behaviour, suppress short-lived false detections, calculate an explainable risk score, and provide session information for human review.</p>
+<h2>2.2 Primary Objective</h2>
+<p>To develop a modular AI-assisted proctoring prototype that combines gaze, head pose, mobile-phone, and face-presence signals in real time.</p>
+<h2>2.3 Specific Objectives</h2>
+<ol>
+<li>Capture and process webcam frames continuously.</li>
+<li>Estimate whether the candidate is looking left, right, up, down, or at the screen.</li>
+<li>Calibrate a neutral head pose and identify meaningful head rotation.</li>
+<li>Detect a mobile phone above a configurable confidence threshold.</li>
+<li>identify no-face and multiple-face conditions reliably.</li>
+<li>Require suspicious behaviour to persist before scoring it.</li>
+<li>Assign different weights according to the severity of each event.</li>
+<li>Convert the total score into an understandable verdict.</li>
+<li>Store and retrieve session information through a lightweight database.</li>
+<li>Present live status, analytics, exports, and reports through usable interfaces.</li>
+</ol>
+<h2>2.4 Success Criteria</h2>
+<p>The prototype is successful when it can initialise a webcam session, execute all configured detectors without syntax failure, maintain a consistent state, distinguish score boundaries correctly, smooth face counts, close camera resources safely, and produce a reviewable result. Detection accuracy must be evaluated separately on a labelled and consented dataset before production use.</p>
+<hr>
+<h1 class="chapter">3. Existing and Proposed Systems</h1>
+<h2>3.1 Existing Approaches</h2>
+<p>Common remote-proctoring approaches include live human observation, recorded-video review, browser lockdown, and automated vision-based monitoring. Live proctoring provides judgement and context but is expensive and difficult to scale. Recorded review reduces scheduling pressure but requires substantial examiner time. Browser lockdown controls the examination device but cannot fully observe the physical environment. Single-detector vision systems are easier to implement but can miss important context or produce excessive false alarms.</p>
+<h2>3.2 Proposed System</h2>
+<p>The proposed system combines several weak signals rather than relying on one observation. It calibrates the candidate’s normal pose, analyses frames, filters temporary fluctuations, records sustained events, applies severity-based weights, and presents the combined result. This multi-signal design is more informative than declaring misconduct from one isolated gaze or head movement.</p>
+<h2>3.3 Comparative Analysis</h2>
+<table><thead><tr><th>Criterion</th><th>Manual live proctoring</th><th>Single-signal automation</th><th>Proposed system</th></tr></thead><tbody>
+<tr><td>Scalability</td><td>Low</td><td>High</td><td>High</td></tr>
+<tr><td>Human attention required</td><td>Continuous</td><td>Review after alert</td><td>Review after risk indication</td></tr>
+<tr><td>Signals observed</td><td>Broad, subjective</td><td>Usually one</td><td>Gaze, pose, phone, face count</td></tr>
+<tr><td>Short-event filtering</td><td>Human judgement</td><td>Often limited</td><td>Timers, buffering, grace period</td></tr>
+<tr><td>Explainability</td><td>Depends on examiner notes</td><td>Often limited</td><td>Event counts and weighted score</td></tr>
+<tr><td>Session history</td><td>Manual</td><td>System-dependent</td><td>SQLite history and exports</td></tr>
+<tr><td>Final authority</td><td>Human</td><td>May be automated</td><td>Human review recommended</td></tr>
+</tbody></table>
+<h2>3.4 Main Contribution</h2>
+<p>The project’s main contribution is not a new neural-network architecture. It is the integration of landmark tracking, geometric pose estimation, object detection, temporal filtering, risk fusion, reporting, and web analytics into one understandable academic prototype.</p>
+<hr>
+<h1 class="chapter">4. Feasibility and Requirements</h1>
+<h2>4.1 Technical Feasibility</h2>
+<p>The system uses widely available Python libraries and a normal webcam. OpenCV supplies image capture and geometric utilities, MediaPipe supplies facial landmarks, and Ultralytics YOLO performs object detection. CPU execution is supported, while CUDA is selected automatically when available for the YOLO model.</p>
+<h2>4.2 Economic Feasibility</h2>
+<p>The software stack is open source, SQLite requires no separate database server, and no specialised sensor is required. Therefore, the main cost is development, testing, and the computer already used for the examination.</p>
+<h2>4.3 Operational Feasibility</h2>
+<p>The desktop interface uses a familiar camera window, and the web interface provides Start, Pause, and Stop controls. A five-second pose calibration reduces setup complexity. However, users must be informed about camera permissions, monitoring purpose, and data handling.</p>
+<h2>4.4 Hardware Requirements</h2>
+<table><thead><tr><th>Component</th><th>Minimum</th><th>Recommended</th></tr></thead><tbody>
+<tr><td>Processor</td><td>Modern dual-core CPU</td><td>Quad-core or better</td></tr>
+<tr><td>Memory</td><td>4 GB RAM</td><td>8 GB or more</td></tr>
+<tr><td>Camera</td><td>Integrated/USB webcam</td><td>720p webcam</td></tr>
+<tr><td>Storage</td><td>1 GB free space</td><td>2 GB or more</td></tr>
+<tr><td>GPU</td><td>Not mandatory</td><td>CUDA-capable GPU for faster YOLO inference</td></tr>
+<tr><td>Lighting</td><td>Visible face</td><td>Stable, front-facing illumination</td></tr>
+</tbody></table>
+<h2>4.5 Software Requirements</h2>
+<table><thead><tr><th>Item</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>Python 3.10-compatible environment</td><td>Application runtime</td></tr>
+<tr><td>Flask 3.0.0</td><td>Web server and REST endpoints</td></tr>
+<tr><td>Flask-CORS 4.0.0</td><td>Cross-origin support</td></tr>
+<tr><td>OpenCV 4.8.0.76</td><td>Camera capture, drawing, and PnP operations</td></tr>
+<tr><td>MediaPipe 0.10.8</td><td>Face Mesh landmarks</td></tr>
+<tr><td>Ultralytics 8.1.8</td><td>YOLO inference</td></tr>
+<tr><td>NumPy 1.24.3</td><td>Numerical calculations</td></tr>
+<tr><td>Pillow 10.0.0</td><td>Image support</td></tr>
+<tr><td>SQLite</td><td>Local session/event storage</td></tr>
+</tbody></table>
+<h2>4.6 Functional Requirements</h2>
+<ul>
+<li>FR-01: The system shall open the selected webcam.</li>
+<li>FR-02: The desktop mode shall calibrate the candidate’s neutral head pose.</li>
+<li>FR-03: The system shall classify gaze and head direction.</li>
+<li>FR-04: The system shall identify mobile phones above the confidence threshold.</li>
+<li>FR-05: The system shall count visible faces.</li>
+<li>FR-06: The desktop mode shall score sustained suspicious events once per continuous occurrence.</li>
+<li>FR-07: The system shall display current monitoring state.</li>
+<li>FR-08: The system shall generate or export session information.</li>
+<li>FR-09: The web mode shall store and retrieve session history.</li>
+<li>FR-10: The web mode shall provide analytics, filtering, and health information.</li>
+</ul>
+<h2>4.7 Non-Functional Requirements</h2>
+<ul>
+<li><strong>Usability:</strong> clear status labels and simple controls;</li>
+<li><strong>Maintainability:</strong> separate modules for each detector and shared constants;</li>
+<li><strong>Performance:</strong> continuous frame processing with optional GPU acceleration;</li>
+<li><strong>Reliability:</strong> resource cleanup, exception handling, smoothing, and event timers;</li>
+<li><strong>Portability:</strong> Python-based execution on common desktop operating systems;</li>
+<li><strong>Privacy:</strong> local processing and controlled data retention are preferred;</li>
+<li><strong>Explainability:</strong> verdicts are based on visible event counts and documented weights.</li>
+</ul>
+<hr>
+<h1 class="chapter">5. System Analysis and Design</h1>
+<h2>5.1 High-Level Architecture</h2>
+<p>The high-level architecture connects the candidate&#x27;s webcam input with the application layer, computer-vision detection layer, decision engine, database, dashboard, and final human review. The design separates input capture, AI analysis, scoring, reporting, and storage so that each part can be tested and improved independently.</p>
+<p><img class="report-image" src="assets/system_architecture_overview.svg" alt="Complete System Architecture"></p>
+<h2>5.2 Layered System Architecture</h2>
+<p>The system follows a layered architecture so that camera acquisition, AI-based analysis, decision logic, user interaction, and data storage remain separated. This improves maintainability because each detector or interface can be improved without redesigning the complete application.</p>
+<p><img class="report-image" src="assets/system_architecture.svg" alt="System Architecture Diagram"></p>
+<table><thead><tr><th>Layer</th><th>Main responsibility</th><th>Important files/components</th></tr></thead><tbody>
+<tr><td>Presentation layer</td><td>Shows live monitoring status and allows session control</td><td><code>main.py</code>, <code>dashboard.html</code>, <code>app.js</code>, <code>style.css</code></td></tr>
+<tr><td>Application control layer</td><td>Coordinates camera lifecycle, calibration, state updates, and session commands</td><td><code>main.py</code>, <code>app.py</code></td></tr>
+<tr><td>Frame acquisition layer</td><td>Captures frames from webcam and prepares them for analysis</td><td>OpenCV capture pipeline</td></tr>
+<tr><td>AI analysis layer</td><td>Detects gaze direction, head movement, mobile phone, no-face, and multiple-face conditions</td><td><code>eye_movement.py</code>, <code>head_pose.py</code>, <code>mobile_detection.py</code></td></tr>
+<tr><td>Decision and scoring layer</td><td>Applies smoothing, sustained-event timers, score weights, and verdict rules</td><td><code>utils.py</code>, session state logic</td></tr>
+<tr><td>Output and reporting layer</td><td>Displays verdict, creates reports, and exports review data</td><td><code>report_generator.py</code>, Flask export routes</td></tr>
+<tr><td>Persistence layer</td><td>Stores session summaries and event information for later review</td><td>SQLite database, <code>sessions.db</code></td></tr>
+</tbody></table>
+<p>This architecture keeps the final verdict explainable. The system does not directly jump from raw webcam input to a cheating decision. Instead, every frame passes through detection, filtering, scoring, and reporting stages, allowing the examiner to understand why a session was classified as normal, warning, or suspicious.</p>
+<h2>5.3 Processing Flow</h2>
+<div class="diagram"><div class="diagram-label">Technical diagram</div><pre><code>flowchart TD
+    S([Start]) --&gt; I[Initialise models, state, and camera]
+    I --&gt; C[Five-second desktop calibration]
+    C --&gt; R[Read next frame]
+    R --&gt; V{Frame available?}
+    V -- No --&gt; X[Release resources]
+    V -- Yes --&gt; P[Run gaze, pose, mobile, and face analysis]
+    P --&gt; T[Apply smoothing and sustained-event timers]
+    T --&gt; U[Update counters and weighted score]
+    U --&gt; D[Determine verdict]
+    D --&gt; O[Display status]
+    O --&gt; Q{Quit requested?}
+    Q -- No --&gt; R
+    Q -- Yes --&gt; X
+    X --&gt; G[Generate report]
+    G --&gt; E([End])</code></pre></div>
+<h2>5.4 Module Decomposition</h2>
+<table><thead><tr><th>Module</th><th>File</th><th>Responsibility</th></tr></thead><tbody>
+<tr><td>Desktop coordinator</td><td><code>main.py</code></td><td>Calibration, capture loop, event scoring, UI, cleanup</td></tr>
+<tr><td>Eye and face analysis</td><td><code>eye_movement.py</code></td><td>Face Mesh gaze features and face count</td></tr>
+<tr><td>Head-pose analysis</td><td><code>head_pose.py</code></td><td>PnP angles, smoothing, calibrated classification</td></tr>
+<tr><td>Mobile detection</td><td><code>mobile_detection.py</code></td><td>YOLO loading, inference, boxes, confidence filtering</td></tr>
+<tr><td>Shared utilities</td><td><code>utils.py</code></td><td>Configuration, state, verdicts, event and face buffers</td></tr>
+<tr><td>Report generator</td><td><code>report_generator.py</code></td><td>End-of-session text summary and recommendations</td></tr>
+<tr><td>Web application</td><td><code>app.py</code></td><td>Session control, database, API, analytics, exports</td></tr>
+<tr><td>Web interface</td><td><code>templates/dashboard.html</code></td><td>Dashboard layout and controls</td></tr>
+<tr><td>Front-end logic</td><td><code>static/js/app.js</code></td><td>API calls, updates, filters, analytics, exports</td></tr>
+<tr><td>Styling</td><td><code>static/css/style.css</code></td><td>Responsive dashboard appearance</td></tr>
+</tbody></table>
+<h2>5.5 State Model</h2>
+<p>The central state dictionary begins with zero event counters, zero suspicion score, a <code>NORMAL</code> verdict, and a start timestamp. During monitoring, direction, face count, phone status, duration, and frame count are added or updated. Keeping one state structure simplifies display and reporting.</p>
+<h2>5.6 Use Cases</h2>
+<table><thead><tr><th>Actor</th><th>Use case</th><th>Outcome</th></tr></thead><tbody>
+<tr><td>Candidate</td><td>Sit for monitored examination</td><td>Camera observations are processed</td></tr>
+<tr><td>Examiner</td><td>Start, pause, or stop a session</td><td>Session lifecycle is controlled</td></tr>
+<tr><td>Examiner</td><td>View current status</td><td>Directions, face count, phone state, and verdict are shown</td></tr>
+<tr><td>Examiner</td><td>Review history</td><td>Previous session summaries are retrieved</td></tr>
+<tr><td>Examiner</td><td>Filter or compare sessions</td><td>Higher-risk sessions can be prioritised</td></tr>
+<tr><td>Examiner</td><td>Export data/report</td><td>Evidence summary can be retained for review</td></tr>
+<tr><td>Administrator</td><td>Check configuration/health</td><td>Thresholds and database status are inspected</td></tr>
+</tbody></table>
+<hr>
+<h1 class="chapter">6. Methodology and Algorithms</h1>
+<h2>6.1 Frame Acquisition and Calibration</h2>
+<p>The desktop application opens camera index <code>0</code>, requests a resolution of 1280 × 720, and mirrors each frame for a natural user view. For the first five seconds, it estimates a neutral head orientation. Later measurements are compared with this candidate-specific baseline rather than with one rigid universal pose.</p>
+<h2>6.2 Eye-Gaze Estimation</h2>
+<p>MediaPipe Face Mesh is configured for refined landmarks and up to five faces. For the first detected face, selected points around each eye are converted from normalised coordinates to pixels. The implementation calculates a representative centre for each eye region and normalises its position inside the eye bounding rectangle.</p>
+<p>For an eye rectangle with origin <code>(x₀, y₀)</code>, width <code>w</code>, height <code>h</code>, and estimated centre <code>(xᵢ, yᵢ)</code>:</p>
+<pre><code class="language-text">normalised_x = (xᵢ - x₀) / w
+normalised_y = (yᵢ - y₀) / h</code></pre>
+<p>The left and right values are averaged. Classification uses the following thresholds:</p>
+<table><thead><tr><th>Condition</th><th>Gaze result</th></tr></thead><tbody>
+<tr><td>average x &lt; 0.35</td><td>Looking Left</td></tr>
+<tr><td>average x &gt; 0.65</td><td>Looking Right</td></tr>
+<tr><td>average y &lt; 0.35</td><td>Looking Up</td></tr>
+<tr><td>average y &gt; 0.65</td><td>Looking Down</td></tr>
+<tr><td>otherwise</td><td>Looking Center</td></tr>
+</tbody></table>
+<p>If MediaPipe is unavailable, the module falls back to an OpenCV Haar cascade for face count, while gaze defaults to centre rather than inventing an unreliable value.</p>
+<h2>6.3 Head-Pose Estimation</h2>
+<p>Six two-dimensional landmarks are used: nose tip, chin, both eye corners, and both mouth corners. These are matched with a simplified 3D face model. OpenCV’s <code>solvePnP</code> estimates the rotation vector and translation vector. Rodrigues conversion produces a rotation matrix from which pitch, yaw, and roll are derived.</p>
+<p>To reduce frame-to-frame jitter, each angle is averaged over a history of ten measurements:</p>
+<pre><code class="language-text">smoothed_angle = (a₁ + a₂ + ... + aₙ) / n, where n ≤ 10</code></pre>
+<p>Offsets from the calibrated pose are compared with configured thresholds:</p>
+<table><thead><tr><th>Angle</th><th>Threshold</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Pitch</td><td>8°</td><td>Up/down movement</td></tr>
+<tr><td>Yaw</td><td>12°</td><td>Left/right movement</td></tr>
+<tr><td>Roll</td><td>5°</td><td>Neutral-pose tolerance</td></tr>
+</tbody></table>
+<p>An additional roll check can classify the state as tilted. The previous state is retained in an ambiguous region to improve stability.</p>
+<h2>6.4 Mobile-Phone Detection</h2>
+<p>The module loads <code>model/best.pt</code> using Ultralytics YOLO and moves it to CUDA when available, otherwise CPU. Every frame is passed to the model. A box is accepted only when its class is <code>0</code> and confidence is at least <code>0.60</code>. Accepted detections are annotated with a bounding box and confidence label.</p>
+<h2>6.5 Face-Presence Smoothing</h2>
+<p>Raw face counts can flicker when the candidate turns or lighting changes. <code>FaceDetectionBuffer</code> stores ten recent counts. At least six frames must contain a face to establish stable presence, and at least six must show multiple faces to establish that condition. A two-second grace period follows the most recent visible face before a no-face condition is reportable.</p>
+<p>This creates two layers of protection against false alarms:</p>
+<ol>
+<li>majority evidence across the recent frame buffer; and</li>
+<li>a time grace period after detection loss.</li>
+</ol>
+<h2>6.6 Sustained-Event Tracking</h2>
+<p><code>EventTracker</code> starts a timer when an event appears. The desktop system scores it only after it remains active for three seconds. A continuous occurrence is scored once; the tracker resets only after the condition disappears. This prevents a 30 FPS stream from adding approximately 30 penalties per second for one behaviour.</p>
+<h2>6.7 Suspicion Scoring</h2>
+<p>Let each event count be <code>nᵢ</code> and its severity weight be <code>wᵢ</code>. The total score is:</p>
+<pre><code class="language-text">Suspicion Score S = Σ(nᵢ × wᵢ)</code></pre>
+<table><thead><tr><th>Event</th><th>Weight</th></tr></thead><tbody>
+<tr><td>Gaze left/right/up</td><td>+1</td></tr>
+<tr><td>Gaze down</td><td>+2</td></tr>
+<tr><td>Head left/right/up</td><td>+1</td></tr>
+<tr><td>Head down</td><td>+2</td></tr>
+<tr><td>Mobile phone detected</td><td>+5</td></tr>
+<tr><td>No face detected</td><td>+5</td></tr>
+<tr><td>Multiple faces detected</td><td>+10</td></tr>
+</tbody></table>
+<p>The verdict function is deterministic:</p>
+<table><thead><tr><th>Score</th><th>Verdict</th><th>Interpretation</th></tr></thead><tbody>
+<tr><td><code>S &lt; 5</code></td><td>NORMAL</td><td>No significant accumulated risk</td></tr>
+<tr><td><code>5 ≤ S &lt; 15</code></td><td>WARNING</td><td>Session requires attention</td></tr>
+<tr><td><code>S ≥ 15</code></td><td>SUSPICIOUS</td><td>Priority human review recommended</td></tr>
+</tbody></table>
+<p>The weights reflect prototype severity assumptions and should be calibrated with institutional policy and validation data before real deployment.</p>
+<hr>
+<h1 class="chapter">7. Implementation</h1>
+<h2>7.1 Desktop Application</h2>
+<p><code>main.py</code> is the primary fully integrated monitoring path. It initialises state and trackers, performs five-second calibration, processes each frame, applies stability rules, increments event counters, calculates the verdict, displays annotated information, and safely releases the camera in a <code>finally</code> block. Pressing <code>Q</code> ends the session and generates a report.</p>
+<h2>7.2 Desktop Display</h2>
+<p>The OpenCV display contains:</p>
+<ul>
+<li>current verdict and suspicion score;</li>
+<li>face count and warnings;</li>
+<li>eye and head direction;</li>
+<li>mobile detection state;</li>
+<li>violation statistics; and</li>
+<li>calibration countdown.</li>
+</ul>
+<p>Colours make the verdict readable: green for normal, yellow for warning, and red for suspicious.</p>
+<h2>7.3 Web Application</h2>
+<p><code>app.py</code> implements a Flask server with a background camera-processing thread. It offers Start, Pause, and Stop operations, live status polling, session persistence, analytics, comparisons, filters, exports, and a database health check. The dashboard contains Live Monitor, History, Analytics, Export, and Configuration tabs.</p>
+<h2>7.4 Important Integration Status</h2>
+<p>The desktop workflow currently contains the complete temporal event scoring and calibrated pose logic. The web processing loop currently updates raw detector state and frame count, but does not yet apply the same <code>EventTracker</code>, <code>FaceDetectionBuffer</code>, score increments, or desktop calibration sequence. Therefore, the current web layer is best described as a dashboard and session-management prototype. A priority enhancement is to extract one shared <code>ProctoringEngine</code> used identically by both desktop and web modes.</p>
+<p>Stating this boundary is important for technical accuracy and demonstrates awareness of verification and software integration quality.</p>
+<h2>7.5 Error Handling and Resource Management</h2>
+<ul>
+<li>Camera-open and frame-read failures are checked.</li>
+<li>Detector exceptions return safe defaults where practical.</li>
+<li>The YOLO load failure is caught and reported.</li>
+<li>Camera resources and OpenCV windows are released at exit.</li>
+<li>Database queries use parameter placeholders for values.</li>
+<li>HTTP routes return appropriate error responses for missing sessions or invalid state.</li>
+<li>Logs are written to both a file and the console in web mode.</li>
+</ul>
+<h2>7.6 Project Structure</h2>
+<pre><code class="language-text">project/
+├── app.py
+├── main.py
+├── eye_movement.py
+├── head_pose.py
+├── mobile_detection.py
+├── report_generator.py
+├── utils.py
+├── config_example.py
+├── requirements.txt
+├── model/
+│   └── best.pt
+├── templates/
+│   └── dashboard.html
+└── static/
+    ├── css/style.css
+    └── js/app.js</code></pre>
+<hr>
+<h1 class="chapter">8. Database and API Design</h1>
+<h2>8.1 Database Choice</h2>
+<p>SQLite was selected because it is serverless, simple to distribute, and adequate for a local prototype. Two related tables are created automatically.</p>
+<h2>8.2 Entity Relationship</h2>
+<div class="diagram"><div class="diagram-label">Technical diagram</div><pre><code>erDiagram
+    SESSIONS ||--o{ EVENTS : contains
+    SESSIONS {
+        text id PK
+        text start_time
+        text end_time
+        integer duration
+        text verdict
+        real suspicion_score
+        text report_path
+        timestamp created_at
+    }
+    EVENTS {
+        integer id PK
+        text session_id FK
+        text event_type
+        real timestamp
+        text description
+    }</code></pre></div>
+<h2>8.3 REST API Summary</h2>
+<table><thead><tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>GET</td><td><code>/</code></td><td>Render dashboard</td></tr>
+<tr><td>GET</td><td><code>/api/status</code></td><td>Return live session state</td></tr>
+<tr><td>POST</td><td><code>/api/session/start</code></td><td>Start camera session</td></tr>
+<tr><td>POST</td><td><code>/api/session/pause</code></td><td>Toggle pause state</td></tr>
+<tr><td>POST</td><td><code>/api/session/stop</code></td><td>Stop and save session</td></tr>
+<tr><td>GET</td><td><code>/api/sessions</code></td><td>List saved sessions</td></tr>
+<tr><td>GET</td><td><code>/api/sessions/&lt;id&gt;</code></td><td>Return one session and events</td></tr>
+<tr><td>GET</td><td><code>/api/config</code></td><td>Return active score configuration</td></tr>
+<tr><td>GET</td><td><code>/api/analytics/summary</code></td><td>Aggregate counts, time, and risk</td></tr>
+<tr><td>GET</td><td><code>/api/analytics/trends</code></td><td>Return session trend information</td></tr>
+<tr><td>GET</td><td><code>/api/analytics/compare/&lt;id1&gt;/&lt;id2&gt;</code></td><td>Compare two sessions</td></tr>
+<tr><td>GET</td><td><code>/api/export/csv</code></td><td>Export session data as CSV</td></tr>
+<tr><td>GET</td><td><code>/api/export/json</code></td><td>Export session data as JSON</td></tr>
+<tr><td>GET</td><td><code>/api/export/report/&lt;id&gt;</code></td><td>Generate a session report</td></tr>
+<tr><td>POST</td><td><code>/api/sessions/filter</code></td><td>Filter by verdict and score</td></tr>
+<tr><td>GET</td><td><code>/api/health</code></td><td>Check database health</td></tr>
+</tbody></table>
+<h2>8.4 Dashboard Features</h2>
+<p>The front end polls API endpoints using JavaScript <code>fetch</code>. It presents session duration, processed-frame count, session ID, verdict, score, gaze, head direction, phone status, face count, alerts, session history, aggregate analytics, score filtering, CSV/JSON export, report export, and system configuration.</p>
+<hr>
+<h1 class="chapter">9. Testing and Validation</h1>
+<h2>9.1 Testing Strategy</h2>
+<p>Testing is divided into deterministic logic tests, integration tests, camera scenario tests, and non-functional evaluation. This separation avoids confusing code correctness with model accuracy.</p>
+<h2>9.2 Tests Executed During Report Preparation</h2>
+<p>The following deterministic checks were executed in the project’s Python environment on 24 June 2026:</p>
+<table><thead><tr><th>Test ID</th><th>Test</th><th>Expected</th><th>Result</th></tr></thead><tbody>
+<tr><td>T-01</td><td>Compile all eight Python source files</td><td>No syntax error</td><td>PASS</td></tr>
+<tr><td>T-02</td><td>Scores 0 and 4</td><td>NORMAL</td><td>PASS</td></tr>
+<tr><td>T-03</td><td>Scores 5 and 14</td><td>WARNING</td><td>PASS</td></tr>
+<tr><td>T-04</td><td>Scores 15 and 30</td><td>SUSPICIOUS</td><td>PASS</td></tr>
+<tr><td>T-05</td><td>Ten single-face samples</td><td>Stable count = 1</td><td>PASS</td></tr>
+<tr><td>T-06</td><td>Ten multiple-face samples</td><td>Stable count = 2</td><td>PASS</td></tr>
+<tr><td>T-07</td><td>Initialise system state</td><td>Score 0 and NORMAL</td><td>PASS</td></tr>
+</tbody></table>
+<h2>9.3 Camera Scenario Test Plan</h2>
+<p>These tests should be executed on the final demonstration machine and recorded with screenshots. They are not marked as passed here without controlled observation.</p>
+<table><thead><tr><th>Test ID</th><th>Scenario</th><th>Expected behaviour</th></tr></thead><tbody>
+<tr><td>C-01</td><td>Candidate faces screen during calibration</td><td>Neutral baseline captured</td></tr>
+<tr><td>C-02</td><td>Candidate looks left for more than 3 seconds</td><td>One eye event after timeout</td></tr>
+<tr><td>C-03</td><td>Candidate briefly glances left</td><td>No score if shorter than timeout</td></tr>
+<tr><td>C-04</td><td>Candidate turns head right</td><td>Right pose shown; sustained event scored</td></tr>
+<tr><td>C-05</td><td>Candidate displays a phone clearly</td><td>Box shown; phone event scored after timeout</td></tr>
+<tr><td>C-06</td><td>Candidate leaves camera view</td><td>No-face event after buffer/grace/timer logic</td></tr>
+<tr><td>C-07</td><td>Second person remains visible</td><td>Multiple-face event and +10 score</td></tr>
+<tr><td>C-08</td><td>Candidate returns to normal then repeats event</td><td>New occurrence can be scored</td></tr>
+<tr><td>C-09</td><td>Press <code>Q</code></td><td>Camera closes and text report is generated</td></tr>
+<tr><td>C-10</td><td>Stop web session</td><td>Session record appears in history</td></tr>
+</tbody></table>
+<h2>9.4 Boundary and Negative Tests</h2>
+<ul>
+<li>Test exactly at confidence <code>0.60</code> and immediately below it.</li>
+<li>Test scores exactly at 5 and 15.</li>
+<li>Test face buffer with 5/10 and 6/10 positive frames.</li>
+<li>Test camera unavailable or already used by another program.</li>
+<li>Test missing/corrupt YOLO weights.</li>
+<li>Test low light, glasses, partial face occlusion, and side lighting.</li>
+<li>Test API calls when no session is running.</li>
+<li>Test an unknown session ID and malformed filter input.</li>
+</ul>
+<h2>9.5 Accuracy Evaluation Plan</h2>
+<p>A defensible accuracy claim requires a labelled test set. With informed consent, record scenarios across multiple participants, lighting conditions, skin tones, eyewear, camera angles, and device types. For each detector calculate:</p>
+<pre><code class="language-text">Precision = TP / (TP + FP)
+Recall    = TP / (TP + FN)
+F1-score  = 2 × Precision × Recall / (Precision + Recall)</code></pre>
+<p>Also report confusion matrices and event-level false alarms per hour. No numerical accuracy percentage should be presented until this experiment has been performed.</p>
+<hr>
+<h1 class="chapter">10. Results and Discussion</h1>
+<h2>10.1 Achieved Results</h2>
+<p>The project achieves a modular end-to-end desktop monitoring pipeline and a substantial web/dashboard layer. The desktop application integrates multiple visual signals, calibration, temporal filtering, weighted scoring, a three-level verdict, annotated output, cleanup, and report generation. Deterministic score boundaries and face smoothing behave as designed in the executed tests.</p>
+<p>The web implementation demonstrates session lifecycle management, SQLite persistence, history retrieval, analytics, filtering, comparison, export, and health monitoring. This provides a strong foundation for centralised review once the shared scoring engine is integrated.</p>
+<h2>10.2 Interpretation</h2>
+<p>The design’s strongest aspect is temporal reasoning. A single unusual frame is not immediately treated as an offence. Face counts use recent-frame voting and a grace period, while suspicious behaviours require continuous detection. Severity weighting also distinguishes an ordinary off-screen glance from multiple faces in the scene.</p>
+<h2>10.3 Expected Demonstration Output</h2>
+<p>During a successful desktop demonstration, the examiner should see a calibration countdown followed by real-time gaze, pose, phone, and face status. Sustained events increment counters and score. The colour-coded verdict changes at scores 5 and 15. Exiting writes a summary containing duration, violation counts, final score, verdict, and recommendations.</p>
+<h2>10.4 Project Screenshots</h2>
+<p>The following screenshots provide visual evidence of the implemented project, repository availability, desktop monitoring workflow, web dashboard, and generated outputs.</p>
+<p><img class="report-image" src="assets/01_github_repository.png" alt="GitHub repository showing submitted project source code"></p>
+<p><em>Figure 10.1: GitHub repository containing the project source code and supporting files.</em></p>
+<p><img class="report-image" src="assets/02_calibration_screen.png" alt="Desktop calibration screen"></p>
+<p><em>Figure 10.2: Desktop application calibration screen used to capture the candidate&#x27;s neutral head position before monitoring.</em></p>
+<p><img class="report-image" src="assets/03_normal_monitoring.png" alt="Normal monitoring state"></p>
+<p><em>Figure 10.3: Normal monitoring state where the candidate is visible and the system is actively processing the camera feed.</em></p>
+<p><img class="report-image" src="assets/04_eye_head_detection.png" alt="Eye and head movement detection"></p>
+<p><em>Figure 10.4: Eye/head movement detection output showing behavioural analysis during the monitoring session.</em></p>
+<p><img class="report-image" src="assets/05_mobile_detection.png" alt="Mobile phone detection"></p>
+<p><em>Figure 10.5: Mobile phone detection scenario demonstrating object-detection capability during proctoring.</em></p>
+<p><img class="report-image" src="assets/06_no_face_warning.png" alt="No face warning"></p>
+<p><em>Figure 10.6: No-face warning scenario showing how the system responds when the candidate is not visible.</em></p>
+<p><img class="report-image" src="assets/08_generated_report.png" alt="Generated session report"></p>
+<p><em>Figure 10.7: Generated session report summarising monitoring events, score, and final review status.</em></p>
+<p><img class="report-image" src="assets/09_web_dashboard_live.png" alt="Web dashboard live monitor"></p>
+<p><em>Figure 10.8: Web dashboard live-monitoring interface for session control and status viewing.</em></p>
+<p><img class="report-image" src="assets/10_history_analytics.png" alt="Web dashboard history and analytics"></p>
+<p><em>Figure 10.9: Web dashboard history/analytics page showing stored session information for later review.</em></p>
+<h1 class="chapter">11. Security, Privacy, and Ethics</h1>
+<h2>11.1 Privacy Principles</h2>
+<p>Webcam analysis involves personal and potentially biometric information. Deployment should follow purpose limitation, data minimisation, informed consent, access control, defined retention periods, and secure deletion. Local processing can reduce transmission risk, but local database and report files still require protection.</p>
+<h2>11.2 Fairness</h2>
+<p>Lighting, camera quality, facial features, eyewear, disability, cultural behaviour, and movement patterns may affect detector output. Thresholds must be evaluated on a diverse population. Candidates should have an accessible appeal and alternative assessment process.</p>
+<h2>11.3 Human Oversight</h2>
+<p>A high score is an indication for review, not proof of misconduct. A human should examine context and supporting records before making any decision. Legitimate causes include reading a permitted document, responding to a disturbance, camera failure, or accessibility needs.</p>
+<h2>11.4 Current Security Considerations</h2>
+<p>Before production deployment, the web application should disable debug mode, restrict CORS, add authentication and role-based authorisation, use CSRF protection where appropriate, validate all inputs, protect exports, encrypt sensitive data, and place the service behind HTTPS. The current Flask development server is suitable for local demonstration, not direct public exposure.</p>
+<h2>11.5 Model Loading</h2>
+<p>PyTorch model files can contain serialised objects. Only trusted, version-controlled model weights should be loaded. The current compatibility patch permits full model loading and therefore increases the importance of verifying the source and integrity of <code>best.pt</code>.</p>
+<hr>
+<h1 class="chapter">12. Limitations and Future Enhancements</h1>
+<h2>12.1 Current Limitations</h2>
+<ul>
+<li>Gaze uses the average of selected eye-region points rather than a dedicated pupil-centre estimator.</li>
+<li>Camera geometry is approximated rather than calibrated for each physical camera.</li>
+<li>Thresholds are hand configured and not yet validated on a labelled diverse dataset.</li>
+<li>Low light, occlusion, glasses, and extreme camera angles may reduce reliability.</li>
+<li>The web loop does not yet share the desktop scoring and calibration pipeline.</li>
+<li>If YOLO loading fails, the mobile function requires an explicit no-model guard before safe continued inference.</li>
+<li>SQLite and global in-memory session state suit one local process, not many concurrent users.</li>
+<li>Authentication, authorisation, HTTPS, and production data governance are not implemented.</li>
+<li>The current report is primarily an event summary and does not attach evidence frames.</li>
+<li>No identity verification, audio analysis, screen monitoring, or browser lockdown is included.</li>
+</ul>
+<h2>12.2 Future Enhancements</h2>
+<ol>
+<li>Extract a shared <code>ProctoringEngine</code> for desktop and web modes.</li>
+<li>Add an explicit safe return when the YOLO model is unavailable.</li>
+<li>Use true iris landmarks and per-user gaze calibration.</li>
+<li>Perform camera calibration for improved pose geometry.</li>
+<li>Store event timestamps and selected evidence frames with privacy controls.</li>
+<li>Add authenticated examiner/candidate roles and audit logs.</li>
+<li>Encrypt sensitive records and automate retention/deletion.</li>
+<li>Replace the Flask development server with a production WSGI deployment.</li>
+<li>Support multiple concurrent sessions with isolated state and a production database.</li>
+<li>Build a labelled evaluation dataset and publish precision, recall, F1, and fairness results.</li>
+<li>Add liveness and identity verification with explicit consent.</li>
+<li>Add notification rules and institution-specific configuration through a validated admin interface.</li>
+</ol>
+<hr>
+<h1 class="chapter">13. Conclusion</h1>
+<p>The AI-Based Intelligent Online Proctoring System demonstrates how computer vision and web technologies can assist remote examination monitoring. It integrates gaze estimation, calibrated head pose, phone detection, face-count analysis, temporal filtering, weighted scoring, visual feedback, reporting, persistence, analytics, and export features in a modular Python project.</p>
+<p>The project’s key design principle is that suspicious behaviour should be interpreted over time and across signals. This reduces the risk of reacting to isolated frames and makes the final score easier to explain. Deterministic logic tests confirm the verdict boundaries, initial state, and face-smoothing behaviour, while full accuracy evaluation remains a clearly defined next step.</p>
+<p>With shared desktop/web scoring, rigorous dataset validation, production security, and privacy governance, this prototype can evolve into a more robust examination-support platform. Even then, human review should remain central because automated observations cannot independently establish intent or misconduct.</p>
+<hr>
+<h1 class="chapter">14. User Manual</h1>
+<h2>14.1 Installation</h2>
+<p>From the repository root in PowerShell:</p>
+<pre><code class="language-powershell">cd project
+..\venv310\Scripts\Activate.ps1
+pip install -r requirements.txt</code></pre>
+<p>If a virtual environment has not been created:</p>
+<pre><code class="language-powershell">python -m venv ..\venv310
+..\venv310\Scripts\Activate.ps1
+pip install -r requirements.txt</code></pre>
+<p>Ensure <code>model/best.pt</code> exists and the webcam is not being used by another application.</p>
+<h2>14.2 Run Desktop Monitoring</h2>
+<pre><code class="language-powershell">python main.py</code></pre>
+<p>Keep the head straight and look at the screen during the five-second calibration. Press <code>Q</code> to stop and generate the report.</p>
+<h2>14.3 Run Web Dashboard</h2>
+<pre><code class="language-powershell">python app.py</code></pre>
+<p>Open <code>http://localhost:5000</code> in a browser. Use the dashboard to start, pause, and stop a session and to inspect history or exports. Run only one camera-based mode at a time.</p>
+<h2>14.4 Common Troubleshooting</h2>
+<table><thead><tr><th>Problem</th><th>Suggested check</th></tr></thead><tbody>
+<tr><td>Camera does not open</td><td>Close video-call apps and verify camera permission</td></tr>
+<tr><td>MediaPipe import fails</td><td>Activate the correct environment and reinstall requirements</td></tr>
+<tr><td>Mobile detector unavailable</td><td>Verify <code>model/best.pt</code> and compatible PyTorch/Ultralytics versions</td></tr>
+<tr><td>Low detection stability</td><td>Improve front lighting and camera position</td></tr>
+<tr><td>Port 5000 unavailable</td><td>Stop the conflicting service or change the Flask port</td></tr>
+<tr><td>Database is locked</td><td>Ensure only the intended application instance is writing</td></tr>
+</tbody></table>
+<hr>
+<h1 class="chapter">15. References</h1>
+<ol>
+<li>OpenCV Documentation, <em>Open Source Computer Vision Library</em>, https://docs.opencv.org/</li>
+<li>Google AI Edge, <em>MediaPipe Face Landmarker</em>, https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker</li>
+<li>Ultralytics Documentation, <em>Ultralytics YOLO</em>, https://docs.ultralytics.com/</li>
+<li>Pallets Projects, <em>Flask Documentation</em>, https://flask.palletsprojects.com/</li>
+<li>SQLite Documentation, <em>SQLite Database Engine</em>, https://www.sqlite.org/docs.html</li>
+<li>PyTorch Documentation, <em>PyTorch</em>, https://pytorch.org/docs/stable/index.html</li>
+<li>NumPy Documentation, <em>NumPy User Guide</em>, https://numpy.org/doc/stable/</li>
+<li>Project GitHub repository: https://github.com/agrawalabhi881-a11y/cheating-detection.git</li>
+<li>Project source files: <code>main.py</code>, <code>app.py</code>, <code>eye_movement.py</code>, <code>head_pose.py</code>, <code>mobile_detection.py</code>, <code>utils.py</code>, and <code>report_generator.py</code>.</li>
+</ol>
+<hr>
+<h2>Appendix A: Configuration Summary</h2>
+<table><thead><tr><th>Parameter</th><th>Current value</th></tr></thead><tbody>
+<tr><td>Calibration time</td><td>5 seconds</td></tr>
+<tr><td>Sustained event timeout</td><td>3 seconds</td></tr>
+<tr><td>Mobile confidence</td><td>0.60</td></tr>
+<tr><td>Face buffer</td><td>10 frames</td></tr>
+<tr><td>Minimum stable face evidence</td><td>6 frames</td></tr>
+<tr><td>Face-loss grace period</td><td>2 seconds</td></tr>
+<tr><td>Pitch threshold</td><td>8°</td></tr>
+<tr><td>Yaw threshold</td><td>12°</td></tr>
+<tr><td>Roll threshold</td><td>5°</td></tr>
+<tr><td>Warning score</td><td>5</td></tr>
+<tr><td>Suspicious score</td><td>15</td></tr>
+</tbody></table>
+<div class="document-note">Print-ready version generated from PROJECT_REPORT.md</div>
+</body>
+</html>
