@@ -19,6 +19,7 @@
 - [Technology Stack](#technology-stack)
 - [Project Structure](#project-structure)
 - [Installation](#installation)
+- [Model Files Setup](#model-files-setup)
 - [Usage](#usage)
 - [API Documentation](#api-documentation)
 - [Configuration](#configuration)
@@ -288,6 +289,88 @@ source venv/bin/activate
 ```bash
 pip install -r requirements.txt
 ```
+
+## Model Files Setup
+
+The mobile phone detector uses an Ultralytics YOLO model from this path:
+
+```text
+model/best.pt
+```
+
+Keep the model files in the `model/` directory:
+
+```text
+model/
+|-- best.pt                              # Custom YOLOv8 model for mobile detection
+|-- shape_predictor_68_face_landmarks.dat # Face landmark model file
+```
+
+### Required YOLO Model
+
+`mobile_detection.py` loads the model like this:
+
+```python
+from ultralytics import YOLO
+
+model = YOLO("model/best.pt")
+```
+
+Make sure `best.pt` exists before running the dashboard. If the file is missing or invalid, mobile detection will not work correctly.
+
+### Verify `best.pt` with Ultralytics
+
+Run this command from the project root:
+
+```bash
+python -c "from ultralytics import YOLO; model = YOLO('model/best.pt'); print('YOLO model loaded successfully')"
+```
+
+You can also test prediction on an image:
+
+```bash
+yolo predict model=model/best.pt source=assets/05_mobile_detection.png conf=0.6
+```
+
+The prediction output is usually saved under `runs/detect/predict/`.
+
+### Download a Base YOLOv8 Model
+
+If you only want to verify that Ultralytics is installed, you can load a base model:
+
+```bash
+python -c "from ultralytics import YOLO; YOLO('yolov8n.pt'); print('Base YOLOv8 model ready')"
+```
+
+Note: `yolov8n.pt` is a general-purpose model. For this project, keep your trained mobile-detection model as `model/best.pt`.
+
+### Train or Export a Custom Model
+
+If you train a custom model with Ultralytics, copy the best weights into the project model folder:
+
+```bash
+yolo detect train data=data.yaml model=yolov8n.pt epochs=100 imgsz=640
+```
+
+After training, copy:
+
+```text
+runs/detect/train/weights/best.pt
+```
+
+to:
+
+```text
+model/best.pt
+```
+
+Expected class setup:
+
+| Class ID | Class Name | Used For |
+|---:|---|---|
+| 0 | mobile | Phone/mobile device detection |
+
+The current detector checks class index `0`, so your custom model should use class `0` for mobile phones.
 
 ### 4. Verify Camera Access
 
@@ -638,4 +721,3 @@ Generated reports are saved in the `reports/` directory. Exported CSV and JSON f
 ## Educational Use Notice
 
 This project demonstrates full-stack development, computer vision integration, real-time event handling, REST API design, local persistence, and dashboard-based analytics. Use it responsibly and avoid making automated high-stakes decisions without review.
-
